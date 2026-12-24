@@ -7,6 +7,7 @@ Red de una oficina pequeña hecha con Cisco Packet Tracer. Separa Usuarios, impr
 ![Diseño de la red](capturas/1-Diseño-red.png)
 ## Redes
 Clasificados como:
+|---|---|---|---|
 | VLAN | Nombre | Red | Equipos |
 |  10  |    |  192.168.10.0/24  |  PC0, PC1, PC2  |
 |  20  |    |  192.168.20.0/24  |  PC3, impresora  |
@@ -16,6 +17,7 @@ Clasificados como:
 
 ## Puertos
 Divididos por: 
+|---|---|
 |  Conexion  |  Puertos  |
 |  PC0, PC1, PC2  |  SW1 Fa0/1-3  |
 |  WEB  |  Fa0/4  |
@@ -27,4 +29,5 @@ Divididos por:
 |  SW2, SW3  |  Fa0/10-11  |
 |  SW1, SW3  |  Fa0/15-16  |
 ## Problemas que tuve
+|---|---|---|
 |  El cable no entraba en Cloud-PT  |  Solo tiene un puerto ethernet, lo demas eran en serie, telefono y coaxial  |  Puse modem de cable entre el router y la nube y ya va  |
