@@ -1,33 +1,66 @@
-# red-oficina-vlan
-Red de una oficina pequeña hecha con Cisco Packet Tracer. Separa Usuarios, impresion, servidores en VLANs edstinadas, con 3 switches unidos por enlaces dobles
-**Tecnologías:** VLAN, EthernetChanel, DHCP, DNS, NAT, Internet WPA2.PSK
-**Estado:** Montaje hecho, falte configurar sw, routers, IPs, servidores
+# Red de una oficina con VLAN
+
+Red de una oficina pequeña hecha con Cisco Packet Tracer. Separa usuarios, impresión, servidores e invitados en VLAN distintas. Usa un router 2911 y 3 switches 2960, con enlaces dobles entre los switches.
+
+**Tecnologías:** VLAN, EtherChannel, DHCP, DNS, NAT y wifi con WPA2-PSK
+
+**Estado:** montaje y switches hechos. Falta configurar el router y los servidores.
+
+**Para abrirla:** descarga `red-oficina.pkt` y ábrelo con Cisco Packet Tracer 9.
 
 ## Diseño y montaje
+
 ![Diseño de la red](capturas/1-Diseño-red.png)
+
 ## Redes
-Clasificados como:
-|---|---|---|---|
+
 | VLAN | Nombre | Red | Equipos |
-|  10  |    |  192.168.10.0/24  |  PC0, PC1, PC2  |
-|  20  |    |  192.168.20.0/24  |  PC3, impresora  |
-|  30  |    |  192.168.30.0/24  |  WEB, DNS, DHCP  |
-|  40  |    |  192.168.40.0/24  |  AP, invitado  |
-|  99  |    |  sin IP  |  Troncales entre switches  |
+|---|---|---|---|
+| 10 | Usuarios | 192.168.10.0/24 | PC0, PC1, PC2 |
+| 20 | Impresión | 192.168.20.0/24 | PC3, impresora |
+| 30 | Servidores | 192.168.30.0/24 | WEB, DNS, DHCP |
+| 40 | Wifi de invitados | 192.168.40.0/24 | AP, invitado |
+| 99 | Nativa | Sin IP | Troncales entre switches |
+
+## IP fijas
+
+| Equipo | IP | Puerta de enlace |
+|---|---|---|
+| WEB | 192.168.30.10 | 192.168.30.1 |
+| DHCP | 192.168.30.20 | 192.168.30.1 |
+| DNS | 192.168.30.30 | 192.168.30.1 |
+| Impresora | 192.168.20.20 | 192.168.20.1 |
+| Servidor de Internet | 203.0.113.10 | Sin puerta de enlace |
+
+Los PC y el portátil usan DHCP.
 
 ## Puertos
-Divididos por: 
+
+| Conexión | Puertos |
 |---|---|
-|  Conexion  |  Puertos  |
-|  PC0, PC1, PC2  |  SW1 Fa0/1-3  |
-|  WEB  |  Fa0/4  |
-|  AP  |  SW1 Fa0/7  |
-|  Router G0/0  |  SW1 G0/0  |
-|  PC3, impresora  |  Fa0/1-2  |
-|  DNS, DHCP  |  SW3 Fa0/1-2  |
-|  SW1, SW2  |  Fa0/5-6  |
-|  SW2, SW3  |  Fa0/10-11  |
-|  SW1, SW3  |  Fa0/15-16  |
+| PC0, PC1, PC2 | SW1 Fa0/1-3 |
+| WEB | SW1 Fa0/4 |
+| AP | SW1 Fa0/7 |
+| Router G0/0 | SW1 G0/1 |
+| PC3, impresora | SW2 Fa0/1-2 |
+| DNS, DHCP | SW3 Fa0/1-2 |
+| SW1, SW2 | Fa0/5-6 |
+| SW2, SW3 | Fa0/10-11 |
+| SW1, SW3 | Fa0/15-16 |
+
+## Switches
+
+- **EtherChannel (LACP):** cada enlace doble funciona como uno solo. Si se corta un cable, sigue el otro.
+- **STP:** el enlace entre SW2 y SW3 queda bloqueado para que no haya bucles, y entra si falla otro.
+- **Troncales:** dejan pasar todas las VLAN, con la 99 como nativa.
+
+![VLAN, EtherChannel y troncales en SW1](capturas/2-SW1-vlan.png)
+
+Capturas de los otros dos: [SW2](capturas/2-SW2-vlan.png) y [SW3](capturas/2-SW3-vlan.png).
+
 ## Problemas que tuve
+
+| Problema | Causa | Solución |
 |---|---|---|
-|  El cable no entraba en Cloud-PT  |  Solo tiene un puerto ethernet, lo demas eran en serie, telefono y coaxial  |  Puse modem de cable entre el router y la nube y ya va  |
+| El cable no entraba en Cloud-PT | Solo tiene un puerto Ethernet; los demás son serie, teléfono y coaxial | Puse un módem de cable entre el router y la nube |
+| La troncal entre SW1 y SW3 no dejaba pasar las VLAN | Al configurarla permití solo la VLAN 99 | Se ve con `show interfaces trunk`; lo arreglé con `switchport trunk allowed vlan all` |
