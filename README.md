@@ -84,6 +84,8 @@ Toda la oficina sale a Internet con la IP del router, `203.0.113.1`. El servidor
 
 Los invitados salen a Internet, pero no llegan a los equipos de la oficina. De la red interna solo pueden usar el DHCP y el DNS. Lo controla la ACL `INVITADOS`, puesta en la VLAN 40.
 
+![Reglas de la ACL INVITADOS en el router](capturas/7-acl.png)
+
 ![El invitado no llega a PC0, pero sí a Internet](capturas/7-invitados.png)
 
 ## Problemas que tuve
