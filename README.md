@@ -58,6 +58,8 @@ Los PC y el portátil usan DHCP.
 
 Capturas de los otros dos: [SW2](capturas/2-SW2-vlan.png) y [SW3](capturas/2-SW3-vlan.png).
 
+## Router
+[Router](capturas/3-router.png)
 ## Problemas que tuve
 
 | Problema | Causa | Solución |
