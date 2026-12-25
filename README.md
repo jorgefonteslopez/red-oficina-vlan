@@ -8,6 +8,8 @@ Red de una oficina pequeña hecha con Cisco Packet Tracer. Separa usuarios, impr
 
 **Para abrirla:** descarga `red-oficina.pkt` y ábrelo con Cisco Packet Tracer 9.
 
+**Configuración de cada equipo:** [Router](configuraciones/Router.txt), [SW1](configuraciones/SW1.txt), [SW2](configuraciones/SW2.txt) y [SW3](configuraciones/SW3.txt), con la contraseña oculta.
+
 ## Diseño y montaje
 
 ![Diseño de la red](capturas/1-Diseño-red.png)
@@ -32,7 +34,7 @@ PC3 está en la VLAN 20 para probar el DHCP y los permisos desde una red distint
 | DHCP | 192.168.30.20 | 192.168.30.1 |
 | DNS | 192.168.30.30 | 192.168.30.1 |
 | Impresora | 192.168.20.20 | 192.168.20.1 |
-| Servidor de Internet | 203.0.113.10 | Sin puerta de enlace |
+| Servidor de Internet (Server3) | 203.0.113.10 | Sin puerta de enlace |
 
 Los PC y el portátil usan DHCP.
 
@@ -44,6 +46,7 @@ Los PC y el portátil usan DHCP.
 | WEB | SW1 Fa0/4 |
 | AP | SW1 Fa0/7 |
 | Router G0/0 | SW1 G0/1 |
+| Router G0/1 | Módem, hacia Internet |
 | PC3, impresora | SW2 Fa0/1-2 |
 | DNS, DHCP | SW3 Fa0/1-2 |
 | SW1, SW2 | Fa0/5-6 |
@@ -53,7 +56,7 @@ Los PC y el portátil usan DHCP.
 ## Switches
 
 - **EtherChannel (LACP):** cada enlace doble funciona como uno solo. Si se corta un cable, sigue el otro.
-- **STP:** el enlace entre SW2 y SW3 queda bloqueado para que no haya bucles, y entra si falla otro.
+- **STP (Rapid PVST):** SW1 es el puente raíz y SW2 queda de reserva. El enlace entre SW2 y SW3 está bloqueado para que no haya bucles, y entra si falla otro.
 - **Troncales:** dejan pasar todas las VLAN, con la 99 como nativa.
 
 ![VLAN, EtherChannel y troncales en SW1](capturas/2-SW1-vlan.png)
@@ -72,9 +75,9 @@ Reparte las IP de las VLAN 10, 20 y 40, a partir de la `.100` de cada red. En la
 
 ![DHCP](capturas/4-DHCP.png)
 
-## Web
+## DNS y web
 
-He creado una web de ejemplo para demostrar la conexión entre los PC y los servidores.
+He creado dos webs de ejemplo para demostrar la conexión entre los PC y los servidores. El servidor DNS permite abrirlas por su nombre: `www.oficina.local`, la de la oficina, y `www.exterior.com`, la de fuera.
 
 ![Web](capturas/5.web.png)
 
@@ -100,12 +103,18 @@ Los invitados salen a Internet, pero no llegan a los equipos de la oficina. De l
 
 ## Prueba de fallo
 
-Dejé un `ping` continuo de PC0 al servidor DNS y apagué los dos cables entre SW1 y SW3, uno a uno:
+Dejé un `ping` continuo de PC0 al servidor DNS y apagué los dos cables entre SW1 y SW3:
 
 - **Cae un cable:** el `ping` sigue, porque EtherChannel usa el otro.
-- **Caen los dos:** se corta unos segundos y vuelve solo. STP activa el camino por SW2, que estaba en espera.
+- **Caen los dos:** se corta y vuelve solo. STP activa el camino por SW2, que estaba en espera.
 
-![El ping se recupera después del corte](capturas/8-redundancia.png)
+Con el STP de fábrica (PVST) se perdieron 5 `ping`:
+
+![Corte con PVST: 5 ping perdidos](capturas/8-redundancia.png)
+
+Cambié los tres switches a Rapid PVST y repetí la prueba. Se perdieron 2:
+
+![Corte con Rapid PVST: 2 ping perdidos](capturas/8-redundancia-rapida.png)
 
 ## Seguridad
 
