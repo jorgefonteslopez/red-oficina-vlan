@@ -4,7 +4,7 @@ Red de una oficina pequeña hecha con Cisco Packet Tracer. Separa usuarios, impr
 
 **Tecnologías:** VLAN, EtherChannel, DHCP, DNS, NAT, ACL y wifi con WPA2-PSK
 
-**Estado:** switches, router, DHCP, DNS, web, NAT y wifi de invitados hechos. Faltan la prueba de fallo y la seguridad.
+**Estado:** switches, router, DHCP, DNS, web, NAT, wifi de invitados y prueba de fallo hechos. Falta la seguridad.
 
 **Para abrirla:** descarga `red-oficina.pkt` y ábrelo con Cisco Packet Tracer 9.
 
@@ -87,6 +87,15 @@ Los invitados salen a Internet, pero no llegan a los equipos de la oficina. De l
 ![Reglas de la ACL INVITADOS en el router](capturas/7-acl.png)
 
 ![El invitado no llega a PC0, pero sí a Internet](capturas/7-invitados.png)
+
+## Prueba de fallo
+
+Dejé un `ping` continuo de PC0 al servidor DNS y apagué los dos cables entre SW1 y SW3, uno a uno:
+
+- **Cae un cable:** el `ping` sigue, porque EtherChannel usa el otro.
+- **Caen los dos:** se corta unos segundos y vuelve solo. STP activa el camino por SW2, que estaba en espera.
+
+![El ping se recupera después del corte](capturas/8-redundancia.png)
 
 ## Problemas que tuve
 
