@@ -59,9 +59,12 @@ Los PC y el portátil usan DHCP.
 Capturas de los otros dos: [SW2](capturas/2-SW2-vlan.png) y [SW3](capturas/2-SW3-vlan.png).
 
 ## Router
-[Router](capturas/3-router.png)
+![Router](capturas/3-router.png)
 ## Servidor DHCP 
-[DHCP](capturas/4-DHCP.png)
+![DHCP](capturas/4-DHCP.png)
+## Web
+Creado una web de ejemplo para demostrar la conexion entre PCs y Servidores
+![Web](capturas/5.web.png)
 ## Problemas que tuve
 
 | Problema | Causa | Solución |
