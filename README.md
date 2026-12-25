@@ -60,6 +60,8 @@ Capturas de los otros dos: [SW2](capturas/2-SW2-vlan.png) y [SW3](capturas/2-SW3
 
 ## Router
 [Router](capturas/3-router.png)
+## Servidor DHCP 
+[DHCP](capturas/4-DHCP.png)
 ## Problemas que tuve
 
 | Problema | Causa | Solución |
