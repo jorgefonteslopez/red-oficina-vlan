@@ -2,9 +2,9 @@
 
 Red de una oficina pequeña hecha con Cisco Packet Tracer. Separa usuarios, impresión, servidores e invitados en VLAN distintas. Usa un router 2911 y 3 switches 2960, con enlaces dobles entre los switches.
 
-**Tecnologías:** VLAN, EtherChannel, DHCP, DNS, NAT, ACL y wifi con WPA2-PSK
+**Tecnologías:** VLAN, EtherChannel, DHCP, DNS, NAT, ACL, SSH y wifi con WPA2-PSK
 
-**Estado:** switches, router, DHCP, DNS, web, NAT, wifi de invitados y prueba de fallo hechos. Falta la seguridad.
+**Estado:** red terminada y probada.
 
 **Para abrirla:** descarga `red-oficina.pkt` y ábrelo con Cisco Packet Tracer 9.
 
@@ -97,6 +97,13 @@ Dejé un `ping` continuo de PC0 al servidor DNS y apagué los dos cables entre S
 
 ![El ping se recupera después del corte](capturas/8-redundancia.png)
 
+## Seguridad
+
+- Los puertos sin usar de los switches están apagados.
+- El router se administra por SSH, solo desde la VLAN 10.
+
+![Acceso al router por SSH desde PC0](capturas/9-ssh.png)
+
 ## Problemas que tuve
 
 | Problema | Causa | Solución |
@@ -104,3 +111,4 @@ Dejé un `ping` continuo de PC0 al servidor DNS y apagué los dos cables entre S
 | El cable no entraba en Cloud-PT | Solo tiene un puerto Ethernet; los demás son serie, teléfono y coaxial | Puse un módem de cable entre el router y la nube |
 | La troncal entre SW1 y SW3 no dejaba pasar las VLAN | Al configurarla permití solo la VLAN 99 | Se ve con `show interfaces trunk`; lo arreglé con `switchport trunk allowed vlan all` |
 | PC0, PC1, PC2 e Invitado tenían una IP APIPA (`169.254.x.x`) | No había renovado la IP de cada equipo después de configurar el servidor | Ejecuté `ipconfig /release` y `ipconfig /renew` para que el DHCP recibiese la petición y completase el proceso DORA (Discover, Offer, Request, Acknowledge) |
+| El Invitado podía llegar a la oficina | A la ACL le faltaban las líneas `deny`, y el `permit ip any any` lo dejaba pasar todo | La borré y la creé otra vez en orden, porque el router aplica la primera línea que coincide |
