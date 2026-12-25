@@ -4,7 +4,7 @@ Red de una oficina pequeña hecha con Cisco Packet Tracer. Separa usuarios, impr
 
 **Tecnologías:** VLAN, EtherChannel, DHCP, DNS, NAT y wifi con WPA2-PSK
 
-**Estado:** switches, routers y DHCP hechos. Flata DNS, web, NAT y seguridad
+**Estado:** switches, routers, DNS, web, NAT y DHCP hechos. Flata seguridad
 
 **Para abrirla:** descarga `red-oficina.pkt` y ábrelo con Cisco Packet Tracer 9.
 
@@ -65,6 +65,12 @@ Capturas de los otros dos: [SW2](capturas/2-SW2-vlan.png) y [SW3](capturas/2-SW3
 ## Web
 Creado una web de ejemplo para demostrar la conexion entre PCs y Servidores
 ![Web](capturas/5.web.png)
+## NAT
+Toda la oficina sale a internet con la IP del router,`203.0.113.1`. El servidor de fuera no tiene puerta de enlace, sin NAT no puede responder a los PCs
+![Traducción NAT en el router](capturas/6-nat.png)
+
+![Web de fuera abierta desde PC0](capturas/6-web-exterior.png)
+
 ## Problemas que tuve
 
 | Problema | Causa | Solución |
