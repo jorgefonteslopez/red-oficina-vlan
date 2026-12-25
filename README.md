@@ -2,9 +2,9 @@
 
 Red de una oficina pequeña hecha con Cisco Packet Tracer. Separa usuarios, impresión, servidores e invitados en VLAN distintas. Usa un router 2911 y 3 switches 2960, con enlaces dobles entre los switches.
 
-**Tecnologías:** VLAN, EtherChannel, DHCP, DNS, NAT y wifi con WPA2-PSK
+**Tecnologías:** VLAN, EtherChannel, DHCP, DNS, NAT, ACL y wifi con WPA2-PSK
 
-**Estado:** switches, routers, DNS, web, NAT y DHCP hechos. Flata seguridad
+**Estado:** switches, router, DHCP, DNS, web, NAT y wifi de invitados hechos. Faltan la prueba de fallo y la seguridad.
 
 **Para abrirla:** descarga `red-oficina.pkt` y ábrelo con Cisco Packet Tracer 9.
 
@@ -20,7 +20,7 @@ Red de una oficina pequeña hecha con Cisco Packet Tracer. Separa usuarios, impr
 | 20 | Impresión | 192.168.20.0/24 | PC3, impresora |
 | 30 | Servidores | 192.168.30.0/24 | WEB, DNS, DHCP |
 | 40 | Wifi de invitados | 192.168.40.0/24 | AP, invitado |
-| 99 | Nativa | Sin IP | Troncales entre switches |
+| 99 | Nativa | Sin IP | Troncales |
 
 ## IP fijas
 
@@ -59,17 +59,32 @@ Los PC y el portátil usan DHCP.
 Capturas de los otros dos: [SW2](capturas/2-SW2-vlan.png) y [SW3](capturas/2-SW3-vlan.png).
 
 ## Router
+
 ![Router](capturas/3-router.png)
-## Servidor DHCP 
+
+## Servidor DHCP
+
 ![DHCP](capturas/4-DHCP.png)
+
 ## Web
-Creado una web de ejemplo para demostrar la conexion entre PCs y Servidores
+
+He creado una web de ejemplo para demostrar la conexión entre los PC y los servidores.
+
 ![Web](capturas/5.web.png)
+
 ## NAT
-Toda la oficina sale a internet con la IP del router,`203.0.113.1`. El servidor de fuera no tiene puerta de enlace, sin NAT no puede responder a los PCs
+
+Toda la oficina sale a Internet con la IP del router, `203.0.113.1`. El servidor de fuera no tiene puerta de enlace, así que sin NAT no puede responder a los PC.
+
 ![Traducción NAT en el router](capturas/6-nat.png)
 
 ![Web de fuera abierta desde PC0](capturas/6-web-exterior.png)
+
+## Wifi de invitados
+
+Los invitados salen a Internet, pero no llegan a los equipos de la oficina. De la red interna solo pueden usar el DHCP y el DNS. Lo controla la ACL `INVITADOS`, puesta en la VLAN 40.
+
+![El invitado no llega a PC0, pero sí a Internet](capturas/7-invitados.png)
 
 ## Problemas que tuve
 
@@ -77,4 +92,4 @@ Toda la oficina sale a internet con la IP del router,`203.0.113.1`. El servidor 
 |---|---|---|
 | El cable no entraba en Cloud-PT | Solo tiene un puerto Ethernet; los demás son serie, teléfono y coaxial | Puse un módem de cable entre el router y la nube |
 | La troncal entre SW1 y SW3 no dejaba pasar las VLAN | Al configurarla permití solo la VLAN 99 | Se ve con `show interfaces trunk`; lo arreglé con `switchport trunk allowed vlan all` |
-| Los PC0,1,2 e invitado daban una IP apipa | No restauré las IPs de cada PC | Ejecuté `ipconfig /release` y `ipconfig /renew` para que el DHCP recibiese la petición y ejecutase el proceso DORA (Discover, Offer, Request, Acknowledge) |
+| PC0, PC1, PC2 e Invitado tenían una IP APIPA (`169.254.x.x`) | No había renovado la IP de cada equipo después de configurar el servidor | Ejecuté `ipconfig /release` y `ipconfig /renew` para que el DHCP recibiese la petición y completase el proceso DORA (Discover, Offer, Request, Acknowledge) |
