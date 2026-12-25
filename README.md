@@ -4,7 +4,7 @@ Red de una oficina pequeña hecha con Cisco Packet Tracer. Separa usuarios, impr
 
 **Tecnologías:** VLAN, EtherChannel, DHCP, DNS, NAT y wifi con WPA2-PSK
 
-**Estado:** montaje y switches hechos. Falta configurar el router y los servidores.
+**Estado:** switches, routers y DHCP hechos. Flata DNS, web, NAT y seguridad
 
 **Para abrirla:** descarga `red-oficina.pkt` y ábrelo con Cisco Packet Tracer 9.
 
