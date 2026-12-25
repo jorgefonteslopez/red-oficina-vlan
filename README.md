@@ -22,6 +22,8 @@ Red de una oficina pequeña hecha con Cisco Packet Tracer. Separa usuarios, impr
 | 40 | Wifi de invitados | 192.168.40.0/24 | AP, invitado |
 | 99 | Nativa | Sin IP | Troncales |
 
+PC3 está en la VLAN 20 para probar el DHCP y los permisos desde una red distinta a la de los usuarios.
+
 ## IP fijas
 
 | Equipo | IP | Puerta de enlace |
@@ -60,9 +62,13 @@ Capturas de los otros dos: [SW2](capturas/2-SW2-vlan.png) y [SW3](capturas/2-SW3
 
 ## Router
 
+Tiene una subinterfaz por VLAN, que hace de puerta de enlace. Con `ip helper-address` lleva las peticiones DHCP al servidor, que está en otra VLAN.
+
 ![Router](capturas/3-router.png)
 
 ## Servidor DHCP
+
+Reparte las IP de las VLAN 10, 20 y 40, a partir de la `.100` de cada red. En la captura, PC0 recibe la suya de un servidor que está en la VLAN 30.
 
 ![DHCP](capturas/4-DHCP.png)
 
@@ -81,6 +87,10 @@ Toda la oficina sale a Internet con la IP del router, `203.0.113.1`. El servidor
 ![Web de fuera abierta desde PC0](capturas/6-web-exterior.png)
 
 ## Wifi de invitados
+
+La red se llama `Invitados` y usa WPA2-PSK.
+
+![La wifi Invitados con WPA2-PSK, vista desde el portátil](capturas/7-wifi.png)
 
 Los invitados salen a Internet, pero no llegan a los equipos de la oficina. De la red interna solo pueden usar el DHCP y el DNS. Lo controla la ACL `INVITADOS`, puesta en la VLAN 40.
 
@@ -112,3 +122,14 @@ Dejé un `ping` continuo de PC0 al servidor DNS y apagué los dos cables entre S
 | La troncal entre SW1 y SW3 no dejaba pasar las VLAN | Al configurarla permití solo la VLAN 99 | Se ve con `show interfaces trunk`; lo arreglé con `switchport trunk allowed vlan all` |
 | PC0, PC1, PC2 e Invitado tenían una IP APIPA (`169.254.x.x`) | No había renovado la IP de cada equipo después de configurar el servidor | Ejecuté `ipconfig /release` y `ipconfig /renew` para que el DHCP recibiese la petición y completase el proceso DORA (Discover, Offer, Request, Acknowledge) |
 | El Invitado podía llegar a la oficina | A la ACL le faltaban las líneas `deny`, y el `permit ip any any` lo dejaba pasar todo | La borré y la creé otra vez en orden, porque el router aplica la primera línea que coincide |
+| El SSH rechazaba la contraseña | En las líneas `vty` estaba `login`, que no mira los usuarios creados en el router | Lo vi con `show running-config` y lo cambié por `login local` |
+
+## Lo que mejoraría
+
+Todo pasa por SW1: si se apaga, la oficina se queda sin router y sin Internet. Esta red es una práctica; en una real pondría otro switch por si cae, con un segundo router conectado a él.
+
+## Qué aprendí
+
+- La diferencia entre `login` y `login local` en un router: el primero pide la contraseña de la línea y el segundo usa los usuarios creados en el equipo.
+- A razonar mejor el diseño de una red, por ejemplo qué pasa si cae SW1.
+- A documentar un proyecto en un README para que otra persona lo entienda.
