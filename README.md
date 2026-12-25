@@ -66,3 +66,4 @@ Capturas de los otros dos: [SW2](capturas/2-SW2-vlan.png) y [SW3](capturas/2-SW3
 |---|---|---|
 | El cable no entraba en Cloud-PT | Solo tiene un puerto Ethernet; los demás son serie, teléfono y coaxial | Puse un módem de cable entre el router y la nube |
 | La troncal entre SW1 y SW3 no dejaba pasar las VLAN | Al configurarla permití solo la VLAN 99 | Se ve con `show interfaces trunk`; lo arreglé con `switchport trunk allowed vlan all` |
+| Los PC0,1,2 e invitado daban una IP apipa | No restauré las IPs de cada PC | Ejecuté `ipconfig /release` y `ipconfig /renew` para que el DHCP recibiese la petición y ejecutase el proceso DORA (Discover, Offer, Request, Acknowledge) |
